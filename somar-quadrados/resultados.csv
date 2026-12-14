@@ -1,0 +1,13 @@
+Modo,Clientes,Tempo_Segundos
+concorrente,1,2,1204
+concorrente,2,1,0392
+concorrente,4,0,6384
+concorrente,8,0,4598
+paralelo,1,1,1480
+paralelo,2,0,6443
+paralelo,4,0,4402
+paralelo,8,0,4192
+paralelo_afinidade,1,2,1227
+paralelo_afinidade,2,1,1262
+paralelo_afinidade,4,0,7108
+paralelo_afinidade,8,0,6411
