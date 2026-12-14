@@ -1,0 +1,6 @@
+target/
+cp.txt
+coord_out.txt
+__pycache__/
+*.pyc
+.DS_Store
