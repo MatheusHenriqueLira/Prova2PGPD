@@ -1,0 +1,13 @@
+Modo,Clientes,Total_Primos,Tempo_Segundos
+concorrente,1,3001134,9.5552
+concorrente,2,3001134,4.7839
+concorrente,4,3001134,2.5306
+concorrente,8,3001134,1.4723
+paralelo,1,3001134,4.9243
+paralelo,2,3001134,2.6014
+paralelo,4,3001134,1.5588
+paralelo,8,3001134,1.4328
+paralelo_afinidade,1,3001134,4.8367
+paralelo_afinidade,2,3001134,2.4799
+paralelo_afinidade,4,3001134,1.4697
+paralelo_afinidade,8,3001134,1.4977
