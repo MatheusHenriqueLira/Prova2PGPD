@@ -4,6 +4,9 @@ set -e
 N=2000000000        # 2 bilhões (ajuste conforme o tempo que quiser esperar)
 BLOCO=100000000     # Blocos de 100 milhões
 THREADS_POR_CLIENTE=2
+
+echo ">>> Compilando projeto e gerando classpath..."
+mvn -q compile dependency:build-classpath -Dmdep.outputFile=cp.txt
 CP="target/classes:$(cat cp.txt)"
 
 echo "Modo,Clientes,Tempo_Segundos" > resultados.csv

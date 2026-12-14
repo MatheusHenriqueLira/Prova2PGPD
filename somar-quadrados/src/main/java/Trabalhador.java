@@ -1,9 +1,12 @@
 import net.openhft.affinity.Affinity;
+import net.openhft.affinity.AffinityLock;
+import net.openhft.affinity.CpuLayout;
 
 import java.io.*;
 import java.math.BigInteger;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -52,6 +55,21 @@ public class Trabalhador {
         return totalBloco;
     }
 
+    private static int[] obterCpusOrdenadasPorNucleoFisico() {
+        CpuLayout layout = AffinityLock.cpuLayout();
+        int total = layout.cpus();
+        List<Integer> cpus = new ArrayList<>(total);
+        for (int i = 0; i < total; i++) {
+            cpus.add(i);
+        }
+        // Prioriza 1 thread por núcleo físico (threadId == 0) antes dos irmãos de Hyper-Threading (SMT)
+        cpus.sort(Comparator.comparingInt((Integer cpu) -> layout.threadId(cpu))
+                .thenComparingInt(layout::socketId)
+                .thenComparingInt(layout::coreId)
+                .thenComparingInt(cpu -> cpu));
+        return cpus.stream().mapToInt(Integer::intValue).toArray();
+    }
+
     private static ExecutorService criarPool(String modo, int numThreads, int coreInicial) {
         if (modo.equals("concorrente")) {
             return null;
@@ -60,12 +78,13 @@ public class Trabalhador {
             return Executors.newFixedThreadPool(numThreads);
         }
         if (modo.equals("paralelo_afinidade")) {
-            int totalCores = Runtime.getRuntime().availableProcessors();
+            int[] cpusOrdenadas = obterCpusOrdenadasPorNucleoFisico();
             AtomicInteger contador = new AtomicInteger(0);
 
             ThreadFactory factoryComAfinidade = runnable -> new Thread(() -> {
-                int coreId = (coreInicial + contador.getAndIncrement()) % totalCores;
-                Affinity.setAffinity(coreId); // Fixa esta thread no núcleo coreId
+                int idx = (coreInicial + contador.getAndIncrement()) % cpusOrdenadas.length;
+                int cpuId = cpusOrdenadas[idx];
+                Affinity.setAffinity(cpuId); // Fixa esta thread em um núcleo físico distinto
                 runnable.run();
             });
 
