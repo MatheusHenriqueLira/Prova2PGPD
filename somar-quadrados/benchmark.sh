@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-N=10000000000       # 10^10 (10 bilhões)
+N=10000000000000    # 10^13 (10 trilhões)
 BLOCO=100000000     # Blocos de 100 milhões
 THREADS_POR_CLIENTE=2
 
