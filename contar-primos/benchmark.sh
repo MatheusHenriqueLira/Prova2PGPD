@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-N=50000000          # 50 milhões (3.001.134 primos - ajuste conforme o tempo desejado)
-BLOCO=500000        # Blocos de 500 mil
+N=100000000         # 10^8 (100 milhões)
+BLOCO=1000000       # Blocos de 1 milhão
 THREADS_POR_CLIENTE=2
 
 echo ">>> Compilando projeto e gerando classpath..."

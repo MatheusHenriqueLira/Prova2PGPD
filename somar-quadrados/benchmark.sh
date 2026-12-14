@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-N=2000000000        # 2 bilhões (ajuste conforme o tempo que quiser esperar)
+N=10000000000       # 10^10 (10 bilhões)
 BLOCO=100000000     # Blocos de 100 milhões
 THREADS_POR_CLIENTE=2
 
